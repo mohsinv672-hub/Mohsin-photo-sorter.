@@ -35,6 +35,7 @@ jobs:
         working-directory: tmp_app
         run: |
           flutter pub add exif google_mlkit_face_detection google_mlkit_image_labeling google_mlkit_text_recognition path_provider permission_handler tflite_flutter
+          printf '\nkotlin.jvm.target.validation.mode=warning\n' >> android/gradle.properties
           sed -i 's/^flutter:$/flutter:\n  assets:\n    - assets\/me.jpg\n    - assets\/wife.jpg\n    - assets\/couple.jpg\n    - assets\/mobile_face_net.tflite/' pubspec.yaml
           cat >> android/app/build.gradle.kts <<'EOT'
           android {
